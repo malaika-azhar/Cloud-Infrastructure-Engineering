@@ -24,7 +24,7 @@ terraform destroy -lock-timeout=5m
 ```
 
 <p align="center">
-  <img src="../Screenshots/ss-10-destroy.png" alt="Exhibit 14" width="850"><br>
+  <img src="../Azure/08-terraform-iac-azure/Screenshots/ss-10-destroy.png" alt="Exhibit 14" width="850"><br>
   <em>Exhibit 14 — <code>Destroy complete! Resources: 10 destroyed</code></em>
 </p>
 
@@ -33,7 +33,7 @@ az group exists -n rg-cie-p08-terraform
 ```
 
 <p align="center">
-  <img src="../Screenshots/ss-11-rg-deleted.png" alt="Exhibit 15" width="850"><br>
+  <img src="../Azure/08-terraform-iac-azure/Screenshots/ss-11-rg-deleted.png" alt="Exhibit 15" width="850"><br>
   <em>Exhibit 15 — <code>az group exists</code> returns <code>false</code></em>
 </p>
 
