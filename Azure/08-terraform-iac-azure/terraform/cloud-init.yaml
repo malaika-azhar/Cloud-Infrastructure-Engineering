@@ -1,0 +1,14 @@
+#cloud-config
+package_update: true
+packages:
+  - nginx
+write_files:
+  - path: /var/www/html/index.html
+    defer: true
+    content: |
+      <!doctype html>
+      <title>cie-p08 status</title>
+      <h1>Project 08: Terraform on Azure</h1>
+      <p>Status: OK - this server was built by Terraform and cloud-init.</p>
+runcmd:
+  - systemctl enable --now nginx
