@@ -63,7 +63,7 @@ flowchart LR
 
 
 <p align="center">
-  <img src="Screenshots/setup-01-ephemeral-session.png" alt="Exhibit 1" width="850"><br>
+  <img src="Azure/08-terraform-iac-azure/Screenshots/setup-01-ephemeral-session.png" alt="Exhibit 1" width="850"><br>
   <em>Exhibit 1 — Cloud Shell warns that files will not persist</em>
 </p>
 
@@ -71,7 +71,7 @@ flowchart LR
 
 
 <p align="center">
-  <img src="Screenshots/setup-02-cloudshell-storage-options.png" alt="Exhibit 2" width="850"><br>
+  <img src="Azure/08-terraform-iac-azure/Screenshots/setup-02-cloudshell-storage-options.png" alt="Exhibit 2" width="850"><br>
   <em>Exhibit 2 — The portal offers to mount a storage account</em>
 </p>
 
@@ -82,7 +82,7 @@ az policy assignment list --query "[].parameters.listOfAllowedLocations.value" -
 ```
 
 <p align="center">
-  <img src="Screenshots/setup-03-allowed-regions.png" alt="Exhibit 3" width="850"><br>
+  <img src="Azure/08-terraform-iac-azure/Screenshots/setup-03-allowed-regions.png" alt="Exhibit 3" width="850"><br>
   <em>Exhibit 3 — The policy list includes <code>indiasouthcentral</code> and <code>uaenorth</code></em>
 </p>
 
@@ -96,7 +96,7 @@ az storage share-rm create --storage-account $SA -g rg-cloudshell-storage -n clo
 ```
 
 <p align="center">
-  <img src="Screenshots/setup-04-storage-created.png" alt="Exhibit 4" width="850"><br>
+  <img src="Azure/08-terraform-iac-azure/Screenshots/setup-04-storage-created.png" alt="Exhibit 4" width="850"><br>
   <em>Exhibit 4 — Storage account and file share in <code>uaenorth</code></em>
 </p>
 
@@ -113,7 +113,7 @@ az vm list-skus -l indiasouthcentral --size Standard_B2ls_v2 --query "[].{SKU:na
 ```
 
 <p align="center">
-  <img src="Screenshots/ss-01-quota-check.png" alt="Exhibit 5" width="850"><br>
+  <img src="Azure/08-terraform-iac-azure/Screenshots/ss-01-quota-check.png" alt="Exhibit 5" width="850"><br>
   <em>Exhibit 5 — Bsv2 2 of 10, regional 2 of 6, <code>Standard_B2ls_v2</code> not restricted</em>
 </p>
 
@@ -126,7 +126,7 @@ terraform validate
 ```
 
 <p align="center">
-  <img src="Screenshots/ss-02-init-validate.png" alt="Exhibit 6" width="850"><br>
+  <img src="Azure/08-terraform-iac-azure/Screenshots/ss-02-init-validate.png" alt="Exhibit 6" width="850"><br>
   <em>Exhibit 6 — azurerm <code>5.16.0</code> installed, configuration is valid</em>
 </p>
 
@@ -137,7 +137,7 @@ terraform plan -out=tfplan
 ```
 
 <p align="center">
-  <img src="Screenshots/ss-03-plan.png" alt="Exhibit 7" width="850"><br>
+  <img src="Azure/08-terraform-iac-azure/Screenshots/ss-03-plan.png" alt="Exhibit 7" width="850"><br>
   <em>Exhibit 7 — <code>Plan: 10 to add, 0 to change, 0 to destroy</code></em>
 </p>
 
@@ -148,7 +148,7 @@ terraform apply tfplan
 ```
 
 <p align="center">
-  <img src="Screenshots/ss-04-apply.png" alt="Exhibit 8" width="850"><br>
+  <img src="Azure/08-terraform-iac-azure/Screenshots/ss-04-apply.png" alt="Exhibit 8" width="850"><br>
   <em>Exhibit 8 — <code>Apply complete</code>, 10 resources added</em>
 </p>
 
@@ -167,7 +167,7 @@ timeout 8 bash -c "</dev/tcp/$IP/22" 2>/dev/null && echo "SSH OPEN" || echo "SSH
 ```
 
 <p align="center">
-  <img src="Screenshots/ss-05-verify.png" alt="Exhibit 9" width="850"><br>
+  <img src="Azure/08-terraform-iac-azure/Screenshots/ss-05-verify.png" alt="Exhibit 9" width="850"><br>
   <em>Exhibit 9 — 10 resources in state, <code>200 OK</code>, <code>SSH BLOCKED</code> from Cloud Shell</em>
 </p>
 
@@ -178,7 +178,7 @@ curl.exe -i http://<VM_PUBLIC_IP>
 ```
 
 <p align="center">
-  <img src="Screenshots/ss-06-website-from-pc.png" alt="Exhibit 10" width="850"><br>
+  <img src="Azure/08-terraform-iac-azure/Screenshots/ss-06-website-from-pc.png" alt="Exhibit 10" width="850"><br>
   <em>Exhibit 10 — <code>200 OK</code> with the Project 08 page</em>
 </p>
 
@@ -189,7 +189,7 @@ ssh -i "%USERPROFILE%\.ssh\cie_p08" azureuser@<VM_PUBLIC_IP> "hostname && system
 ```
 
 <p align="center">
-  <img src="Screenshots/ss-07-ssh-login.png" alt="Exhibit 11" width="850"><br>
+  <img src="Azure/08-terraform-iac-azure/Screenshots/ss-07-ssh-login.png" alt="Exhibit 11" width="850"><br>
   <em>Exhibit 11 — Returns <code>vm-cie-p08</code> and <code>active</code></em>
 </p>
 
@@ -206,7 +206,7 @@ terraform plan -lock-timeout=5m -out=tfplan
 ```
 
 <p align="center">
-  <img src="Screenshots/ss-08-plan-key-change.png" alt="Exhibit 12" width="850"><br>
+  <img src="Azure/08-terraform-iac-azure/Screenshots/ss-08-plan-key-change.png" alt="Exhibit 12" width="850"><br>
   <em>Exhibit 12 — The new public key forces the VM to be replaced</em>
 </p>
 
@@ -217,7 +217,7 @@ terraform apply tfplan
 ```
 
 <p align="center">
-  <img src="Screenshots/ss-09-apply-key-change.png" alt="Exhibit 13" width="850"><br>
+  <img src="Azure/08-terraform-iac-azure/Screenshots/ss-09-apply-key-change.png" alt="Exhibit 13" width="850"><br>
   <em>Exhibit 13 — 1 added, 1 destroyed, public IP unchanged</em>
 </p>
 
@@ -235,7 +235,7 @@ terraform destroy -lock-timeout=5m
 ```
 
 <p align="center">
-  <img src="Screenshots/ss-10-destroy.png" alt="Exhibit 14" width="850"><br>
+  <img src="Azure/08-terraform-iac-azure/Screenshots/ss-10-destroy.png" alt="Exhibit 14" width="850"><br>
   <em>Exhibit 14 — <code>Destroy complete! Resources: 10 destroyed</code></em>
 </p>
 
@@ -246,7 +246,7 @@ az group exists -n rg-cie-p08-terraform
 ```
 
 <p align="center">
-  <img src="Screenshots/ss-11-rg-deleted.png" alt="Exhibit 15" width="850"><br>
+  <img src="Azure/08-terraform-iac-azure/Screenshots/ss-11-rg-deleted.png" alt="Exhibit 15" width="850"><br>
   <em>Exhibit 15 — <code>az group exists</code> returns <code>false</code></em>
 </p>
 
@@ -307,7 +307,7 @@ az group exists -n rg-cie-p08-terraform
 |-- commands/
 |   |-- commands.md
 |   `-- cleanup.md
-`-- Screenshots/
+`-- Azure/08-terraform-iac-azure/Screenshots/
 ```
 
 ---
